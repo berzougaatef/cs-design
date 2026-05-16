@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fauteuil Elysian | CS Design Interiors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        .product-page-section {
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+        .product-gallery {
+            position: relative;
+        }
+        .gallery-main-img {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            aspect-ratio: 4/5;
+            cursor: zoom-in;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        .gallery-thumbs {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .gallery-thumb-item {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .gallery-thumb-item.active, .gallery-thumb-item:hover {
+            opacity: 1;
+            border: 2px solid var(--walnut);
+        }
+        .product-details-sticky {
+            position: sticky;
+            top: 120px;
+        }
+        .product-category-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--taupe);
+            margin-bottom: 10px;
+            display: block;
+        }
+        .product-page-title {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--charcoal);
+            margin-bottom: 15px;
+        }
+        .product-page-price {
+            font-size: 1.5rem;
+            color: var(--walnut);
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        .product-description {
+            color: var(--taupe);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(140, 124, 112, 0.3);
+            width: max-content;
+            border-radius: 4px;
+            margin-bottom: 30px;
+        }
+        .qty-btn {
+            background: transparent;
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--charcoal);
+        }
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-weight: 500;
+        }
+        .qty-input:focus {
+            outline: none;
+        }
+        .floating-add-btn {
+            background: var(--walnut);
+            color: #fff;
+            padding: 18px 40px;
+            border: none;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+            transition: background 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .floating-add-btn:hover {
+            background: var(--charcoal);
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: transparent;
+            color: var(--walnut);
+            box-shadow: none;
+        }
+        .accordion-button {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            background: transparent;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(140, 124, 112, 0.2);
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+        .accordion-item {
+            border: none;
+            background: transparent;
+        }
+        .accordion-body {
+            padding: 20px 0;
+            color: var(--taupe);
+            line-height: 1.8;
+        }
+        .related-products {
+            padding: 80px 0;
+            background-color: var(--ivory);
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Cart Overlay & Mini Cart -->
+    <div class="cart-overlay"></div>
+    <div class="mini-cart">
+        <div class="cart-header">
+            <h4 class="cart-title">Votre Panier</h4>
+            <button class="close-cart"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="cart-items">
+            <!-- Dynamic Cart Items -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Sous-total</span>
+                <span>0 $</span>
+            </div>
+            <a href="checkout.html" class="btn btn-luxury-solid w-100 py-3 mb-2 d-block text-decoration-none text-center">Commander</a>
+            <a href="cart.html" class="btn btn-luxury w-100 py-3 d-block text-decoration-none text-center">Voir le panier</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top scrolled bg-white">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CS Design</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-2 text-dark"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="spaces.html">Espaces</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Boutique</a></li>
+                    <li class="nav-item"><a class="nav-link" href="studio.html">Studio</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+
+                    <a href="account.html" class="text-dark me-4 fs-5"><i class="bi bi-person"></i></a>
+                    <a href="favorites.html" id="fav-icon" class="text-dark me-4 fs-5 position-relative">
+                        <i class="bi bi-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger fav-count d-none" style="font-size: 0.55rem;">0</span>
+                    </a>
+                    <a href="cart.html" id="cart-icon" class="text-dark fs-5 position-relative">
+                        <i class="bi bi-bag"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark cart-count d-none" style="font-size: 0.55rem;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Product Section -->
+    <section class="product-page-section">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Image Gallery -->
+                <div class="col-lg-7">
+                    <div class="product-gallery gsap-fade-up">
+                        <img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (6).jpg" alt="Elysian Lounge Chair" class="gallery-main-img" id="mainImage">
+                        
+                        <div class="gallery-thumbs">
+                            <img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (6).jpg" alt="Thumb 1" class="gallery-thumb-item active" onclick="changeImage(this)">
+                            <img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (7).jpg" alt="Thumb 2" class="gallery-thumb-item" onclick="changeImage(this)">
+                            <img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p.jpg" alt="Thumb 3" class="gallery-thumb-item" onclick="changeImage(this)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Details (Sticky) -->
+                <div class="col-lg-5">
+                    <div class="product-details-sticky gsap-fade-up" style="animation-delay: 0.2s;">
+                        <span class="product-category-label">Assises</span>
+                        <h1 class="product-page-title">Fauteuil Elysian</h1>
+                        <div class="product-page-price">1 250 $</div>
+                        
+                        <p class="product-description">
+                            Une étude de l'équilibre et des proportions. Le fauteuil Elysian présente une assise profonde et moelleuse juxtaposée à une structure architecturale élancée. Tapissé de notre bouclé ivoire signature, il offre un confort inégalé tout en servant de pièce maîtresse sculpturale pour n'importe quelle pièce.
+                        </p>
+
+                        <div class="d-flex align-items-center gap-4 mb-4">
+                            <div class="quantity-selector">
+                                <button class="qty-btn" onclick="updateQty(-1)">-</button>
+                                <input type="number" class="qty-input" value="1" min="1" id="qtyInput">
+                                <button class="qty-btn" onclick="updateQty(1)">+</button>
+                            </div>
+                            <button class="btn btn-outline-dark rounded-circle wishlist-btn" data-id="p5" data-title="Fauteuil Elysian" data-price="1250" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (6).jpg" style="width:45px; height:45px;"><i class="bi bi-heart"></i></button>
+                        </div>
+
+                        <button class="floating-add-btn mb-5 quick-add" data-id="p5" data-title="Fauteuil Elysian" data-price="1250" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (6).jpg">
+                            <i class="bi bi-bag"></i> Ajouter au panier — 1 250 $
+                        </button>
+
+                        <!-- Accordion Specs -->
+                        <div class="accordion" id="productAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                        Dimensions & Détails
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#productAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="list-unstyled mb-0">
+                                            <li class="mb-2"><strong>Global :</strong> 32"L x 34"P x 30"H</li>
+                                            <li class="mb-2"><strong>Hauteur d'assise :</strong> 17"</li>
+                                            <li class="mb-2"><strong>Matériau :</strong> Structure en noyer massif, mousse haute résilience</li>
+                                            <li><strong>Revêtement :</strong> Bouclé 100% Coton</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                        Livraison & Retours
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#productAccordion">
+                                    <div class="accordion-body">
+                                        La livraison gants blancs est incluse pour toutes les commandes. Les articles en stock arrivent sous 2 à 3 semaines. Les commandes de tapisserie personnalisée nécessitent 8 à 10 semaines. Les retours sont acceptés dans les 30 jours suivant la livraison.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                        Conseils d'Entretien
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#productAccordion">
+                                    <div class="accordion-body">
+                                        Aspirez régulièrement avec un embout pour tissus. Pour les liquides renversés, tamponnez immédiatement avec un chiffon propre et sec. Nettoyage professionnel recommandé pour les taches tenaces. Évitez l'exposition directe au soleil pour prévenir la décoloration.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title mb-5 text-center">Compléter l'Espace</h2>
+            <div class="row g-4 shop-grid">
+                <!-- Related Product 1 -->
+                <div class="col-md-6 col-lg-3 shop-item">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (7).jpg" alt="Aura Side Table" class="product-img"></a>
+                            <button class="quick-add" data-id="p6" data-title="Table d'Appoint Aura" data-price="480" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (7).jpg">Ajout Rapide</button>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Tables</div>
+                            <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Table d'Appoint Aura</a></h3>
+                            <div class="product-price">480 $</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Related Product 2 -->
+                <div class="col-md-6 col-lg-3 shop-item">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (5).jpg" alt="Arc Floor Lamp" class="product-img"></a>
+                            <button class="quick-add" data-id="p4" data-title="Lampadaire Arc" data-price="890" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (5).jpg">Ajout Rapide</button>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Luminaire</div>
+                            <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Lampadaire Arc</a></h3>
+                            <div class="product-price">890 $</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Related Product 3 -->
+                <div class="col-md-6 col-lg-3 shop-item">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (4).jpg" alt="Abstract Vessel" class="product-img"></a>
+                            <button class="quick-add" data-id="p3" data-title="Vase Abstrait" data-price="240" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (4).jpg">Ajout Rapide</button>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Décoration</div>
+                            <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Vase Abstrait</a></h3>
+                            <div class="product-price">240 $</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Related Product 4 -->
+                <div class="col-md-6 col-lg-3 shop-item">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (3).jpg" alt="Lumina Coffee Table" class="product-img"></a>
+                            <button class="quick-add" data-id="p2" data-title="Table Basse Lumina" data-price="1150" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (3).jpg">Ajout Rapide</button>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category">Tables</div>
+                            <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Table Basse Lumina</a></h3>
+                            <div class="product-price">1 150 $</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- Footer content... (skipped repeating exact lines for brevity, but I will put it to make it a full file) -->
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a href="index.html" class="footer-brand">CS Design</a>
+                    <p style="color: var(--taupe); line-height: 1.6;">Sublimer les intérieurs avec un luxe cinématographique et une précision architecturale. Un design qui transcende le temps.</p>
+                </div>
+                <div class="col-lg-2 offset-lg-1 col-md-4">
+                    <h5 class="footer-title">Boutique</h5>
+                    <ul class="footer-links">
+                        <li><a href="shop.html">Meubles</a></li>
+                        <li><a href="shop.html">Luminaire</a></li>
+                        <li><a href="shop.html">Décoration</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Studio</h5>
+                    <ul class="footer-links">
+                        <li><a href="studio.html">À propos</a></li>
+                        <li><a href="studio.html">Services</a></li>
+                        <li><a href="studio.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Entrez votre adresse email">
+                        <button type="submit" class="newsletter-btn"><i class="bi bi-arrow-right fs-5"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 CS Design Interiors. Tous droits réservés.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Gallery logic
+        function changeImage(element) {
+            document.getElementById('mainImage').src = element.src;
+            document.querySelectorAll('.gallery-thumb-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            
+            // Subtle GSAP animation on image change
+            gsap.from('#mainImage', { opacity: 0.5, scale: 0.98, duration: 0.4 });
+        }
+
+        // Quantity Logic
+        function updateQty(change) {
+            let input = document.getElementById('qtyInput');
+            let currentVal = parseInt(input.value);
+            if(currentVal + change >= 1) {
+                input.value = currentVal + change;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.from('.gsap-fade-up', {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.shop-item', {
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: '.related-products',
+                    start: 'top 80%'
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

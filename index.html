@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Design Interiors | Meubles et Décoration de Luxe</title>
+    <meta name="description" content="Découvrez des meubles de luxe haut de gamme et une architecture d'intérieur chez CS Design Interiors. Élégance cinématographique pour espaces modernes.">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- GSAP ScrollSmoother needs SplitText – load all plugins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <!-- Cart Overlay & Mini Cart -->
+    <div class="cart-overlay"></div>
+    <div class="mini-cart">
+        <div class="cart-header">
+            <h4 class="cart-title">Votre Panier</h4>
+            <button class="close-cart"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="cart-items">
+            <!-- Cart Item 1 -->
+            <div class="cart-item">
+                <img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (6).jpg" alt="Lounge Chair" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h5 class="cart-item-title">Elysian Lounge Chair</h5>
+                    <div class="cart-item-price">1 250 $</div>
+                    <button class="cart-item-remove">Retirer</button>
+                </div>
+            </div>
+             <!-- Cart Item 2 -->
+             <div class="cart-item">
+                <img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (7).jpg" alt="Side Table" class="cart-item-img">
+                <div class="cart-item-info">
+                    <h5 class="cart-item-title">Aura Side Table</h5>
+                    <div class="cart-item-price">480 $</div>
+                    <button class="cart-item-remove">Retirer</button>
+                </div>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Sous-total</span>
+                <span>1 730 $</span>
+            </div>
+            <a href="checkout.html" class="btn btn-luxury-solid w-100 py-3 mb-2 d-block text-decoration-none text-center">Commander</a>
+            <a href="cart.html" class="btn btn-luxury w-100 py-3 d-block text-decoration-none text-center">Voir le panier</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CS Design</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-2 text-dark"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="spaces.html">Espaces</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Boutique</a></li>
+                    <li class="nav-item"><a class="nav-link" href="studio.html">Studio</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+
+                    <a href="account.html" class="text-dark me-4 fs-5"><i class="bi bi-person"></i></a>
+                    <a href="favorites.html" id="fav-icon" class="text-dark me-4 fs-5 position-relative">
+                        <i class="bi bi-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger fav-count d-none" style="font-size: 0.55rem;">0</span>
+                    </a>
+                    <a href="cart.html" id="cart-icon" class="text-dark fs-5 position-relative">
+                        <i class="bi bi-bag"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark cart-count d-none" style="font-size: 0.55rem;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-10">
+                    <h1 class="hero-title">Redéfinir<br>le Luxe Moderne.</h1>
+                    <p class="hero-subtitle mx-auto">Meubles curatés et architecture d'intérieur pour des espaces qui inspirent et subliment le quotidien.</p>
+                    <div class="d-flex gap-3 flex-wrap justify-content-center mt-4">
+                        <a href="shop.html" class="btn btn-luxury-solid">Boutique</a>
+                        <a href="spaces.html" class="btn btn-luxury">Explorer les Espaces</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Défiler</span>
+            <div class="scroll-line"></div>
+        </div>
+    </header>
+
+    <!-- Featured Collections -->
+    <section id="collections" class="section-padding featured-collections">
+        <div class="container">
+            <div class="text-center mb-5 section-header">
+                <span class="section-subtitle">Esthétique curatée</span>
+                <h2 class="section-title">Collections en Vedette</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="collection-card">
+                        <img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (1).jpg" alt="Living Room" class="collection-img">
+                        <div class="collection-overlay">
+                            <h3 class="collection-title serif-font">Salon</h3>
+                            <a href="collections.html" class="collection-link">Explorer <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="collection-card">
+                        <img src="Assets/Une chambre fille qui lui ressemble - personnalisez chaque coin avec style !☎ Contact- 5832712.jpg" alt="Bedroom" class="collection-img">
+                        <div class="collection-overlay">
+                            <h3 class="collection-title serif-font">Chambre</h3>
+                            <a href="collections.html" class="collection-link">Explorer <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="collection-card">
+                        <img src="Assets/Lélégance dune décoration bien pensée séduit et fidélise les clients 🙌✨ Faites de votre terra.jpg" alt="Dining" class="collection-img">
+                        <div class="collection-overlay">
+                            <h3 class="collection-title serif-font">Salle à Manger</h3>
+                            <a href="collections.html" class="collection-link">Explorer <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Showcase -->
+    <section id="showcase" class="section-padding parallax-showcase">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-5 mb-lg-0 section-header">
+                    <span class="section-subtitle text-white-50">Vision Architecturale</span>
+                    <h2 class="section-title">La forme rencontre la fonction en parfaite harmonie.</h2>
+                    <p class="text-white-50 mt-4 mb-5" style="line-height: 1.8;">Nos pièces sont conçues avec une précision architecturale, utilisant des matériaux nobles qui vieillissent avec grâce. Nous croyons en la création d'environnements visuellement époustouflants et profondément confortables.</p>
+                    <a href="studio.html" class="btn btn-luxury border-light text-light">Découvrir le Studio</a>
+                </div>
+                <div class="col-lg-6 offset-lg-1">
+                    <div class="showcase-img-container">
+                        <img src="Assets/✨Décoration dun cabinet davocat✨🔔Du design à la réalisation, nous nous occupons de tout pour  (1).jpg" alt="Interior Architecture" class="showcase-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section id="shop" class="section-padding products-grid bg-white">
+        <div class="container">
+            <div class="text-center mb-5 section-header">
+                <span class="section-subtitle mx-auto">Nouveautés</span>
+                <h2 class="section-title mb-3">La Série Signature</h2>
+                <a href="shop.html" class="text-dark text-uppercase" style="letter-spacing: 1px; font-size: 0.8rem; text-decoration: none; border-bottom: 1px solid #1A1A1A;">Voir tout</a>
+            </div>
+
+            <div class="row g-4">
+                <!-- Product 1 -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (2).jpg" alt="Product" class="product-img"></a>
+                            <button class="wishlist-btn" data-id="p1" data-title="Sofa Verona" data-price="3400" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (2).jpg">
+                                <i class="bi bi-heart"></i>
+                            </button>
+                            <button class="quick-add" data-id="p1" data-title="Sofa Verona" data-price="3400" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (2).jpg">Ajout Rapide</button>
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Assises</div>
+                                <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Sofa Verona</a></h3>
+                            </div>
+                            <div class="product-price">3 400 $</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (3).jpg" alt="Product" class="product-img"></a>
+                            <button class="wishlist-btn" data-id="p2" data-title="Table Basse Lumina" data-price="1150" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (3).jpg">
+                                <i class="bi bi-heart"></i>
+                            </button>
+                            <button class="quick-add" data-id="p2" data-title="Table Basse Lumina" data-price="1150" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (3).jpg">Ajout Rapide</button>
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Tables</div>
+                                <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Table Basse Lumina</a></h3>
+                            </div>
+                            <div class="product-price">1 150 $</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (4).jpg" alt="Product" class="product-img"></a>
+                            <button class="wishlist-btn" data-id="p3" data-title="Vase Abstrait" data-price="240" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (4).jpg">
+                                <i class="bi bi-heart"></i>
+                            </button>
+                            <button class="quick-add" data-id="p3" data-title="Vase Abstrait" data-price="240" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (4).jpg">Ajout Rapide</button>
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Décoration</div>
+                                <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Vase Abstrait</a></h3>
+                            </div>
+                            <div class="product-price">240 $</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (5).jpg" alt="Product" class="product-img"></a>
+                            <button class="wishlist-btn" data-id="p4" data-title="Lampadaire Arc" data-price="890" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (5).jpg">
+                                <i class="bi bi-heart"></i>
+                            </button>
+                            <button class="quick-add" data-id="p4" data-title="Lampadaire Arc" data-price="890" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (5).jpg">Ajout Rapide</button>
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <div class="product-category">Luminaire</div>
+                                <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Lampadaire Arc</a></h3>
+                            </div>
+                            <div class="product-price">890 $</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         SCROLLYTELLING — Fullscreen Pinned Story Sections
+         ═══════════════════════════════════════════════════ -->
+    <section id="scrollytelling" class="scrolly-wrapper">
+
+        <!-- Panel 1 — The Vision -->
+        <div class="scrolly-panel" id="scrolly-panel-1">
+            <div class="scrolly-bg" style="background-image:url('Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p.jpg')"></div>
+            <div class="scrolly-overlay"></div>
+            <div class="scrolly-content">
+                <div class="scrolly-chapter">01 / La Vision</div>
+                <h2 class="scrolly-title">Où&nbsp;l'architecture<br><em>devient émotion.</em></h2>
+                <p class="scrolly-body">Chaque projet commence par une conversation — une recherche de sens derrière les murs, la lumière, les matériaux qui définiront un espace pour les décennies à venir.</p>
+                <a href="studio.html" class="scrolly-cta">Découvrir Notre Studio <span>→</span></a>
+            </div>
+            <div class="scrolly-progress-bar"></div>
+        </div>
+
+        <!-- Panel 2 — The Materials -->
+        <div class="scrolly-panel" id="scrolly-panel-2">
+            <div class="scrolly-bg" style="background-image:url('Assets/✨Décoration dun cabinet davocat✨🔔Du design à la réalisation, nous nous occupons de tout pour  (1).jpg')"></div>
+            <div class="scrolly-overlay scrolly-overlay--warm"></div>
+            <div class="scrolly-content scrolly-content--right">
+                <div class="scrolly-chapter">02 / Les Matériaux</div>
+                <h2 class="scrolly-title">Conçus à partir de<br><em>la terre elle-même.</em></h2>
+                <p class="scrolly-body">Nous ne sourçons que les matériaux naturels les plus fins — marbre posé à la main, chêne récolté durablement, lin tissé — chacun choisi pour sa texture, sa provenance et sa capacité à vieillir avec grâce.</p>
+                <a href="collections.html" class="scrolly-cta">Explorer les Collections <span>→</span></a>
+            </div>
+            <div class="scrolly-progress-bar"></div>
+        </div>
+
+        <!-- Panel 3 — The Space -->
+        <div class="scrolly-panel" id="scrolly-panel-3">
+            <div class="scrolly-bg" style="background-image:url('Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (1).jpg')"></div>
+            <div class="scrolly-overlay scrolly-overlay--warm"></div>
+            <div class="scrolly-content">
+                <div class="scrolly-chapter">03 / L'Espace</div>
+                <h2 class="scrolly-title">Un salon<br><em>qui respire.</em></h2>
+                <p class="scrolly-body">L'espace n'est pas vide — il est chargé de potentiel. Nos intérieurs vous invitent à les habiter pleinement, changeant d'ambiance avec la lumière du jour, transformant votre ressenti à chaque heure.</p>
+                <a href="spaces.html" class="scrolly-cta">Voir les Espaces <span>→</span></a>
+            </div>
+            <div class="scrolly-progress-bar"></div>
+        </div>
+
+        <!-- Panel 4 — The Collection -->
+        <div class="scrolly-panel" id="scrolly-panel-4">
+            <div class="scrolly-bg" style="background-image:url('Assets/Lélégance dune décoration bien pensée séduit et fidélise les clients 🙌✨ Faites de votre terra.jpg')"></div>
+            <div class="scrolly-overlay scrolly-overlay--dark"></div>
+            <div class="scrolly-content scrolly-content--center">
+                <div class="scrolly-chapter">04 / La Collection</div>
+                <h2 class="scrolly-title">Pièces emblématiques.<br><em>Élégance intemporelle.</em></h2>
+                <p class="scrolly-body">Chaque pièce de notre Série Signature est un objet numéroté en édition limitée — où la fonction et la sculpture sont inséparables.</p>
+                <a href="shop.html" class="scrolly-cta">Acheter Maintenant <span>→</span></a>
+            </div>
+            <div class="scrolly-progress-bar"></div>
+        </div>
+
+    </section>
+
+    <!-- About Studio Section -->
+    <section id="about" class="section-padding about-section overflow-hidden">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 about-content">
+                    <span class="section-subtitle">Notre Expertise</span>
+                    <h2 class="section-title">Créer des espaces qui racontent une histoire.</h2>
+                    <p class="mt-4 mb-5" style="color: var(--taupe); line-height: 1.8;">CS Design Interiors a été fondé sur le principe que votre environnement façonne votre expérience. Nous marions l'artisanat intemporel au design contemporain pour créer des intérieurs à la fois luxueux et habitables.</p>
+                    
+                    <div class="row g-4 mt-2">
+                        <div class="col-6">
+                            <div class="stat-number" data-target="15">0</div>
+                            <div class="stat-label">Années d'Excellence</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-number" data-target="240">0</div>
+                            <div class="stat-label">Projets Réalisés</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <img src="Assets/✨ Transformation d’un salon en double hauteur - entre élégance et audace ! ✨🎨 Jeu de matières 🐮jpg (1)" alt="Studio Design" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a href="index.html" class="footer-brand">CS Design</a>
+                    <p style="color: var(--taupe); line-height: 1.6;">Sublimer les intérieurs avec un luxe cinématographique et une précision architecturale. Un design qui transcende le temps.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-dark fs-5"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="text-dark fs-5"><i class="bi bi-pinterest"></i></a>
+                        <a href="#" class="text-dark fs-5"><i class="bi bi-facebook"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 offset-lg-1 col-md-4">
+                    <h5 class="footer-title">Boutique</h5>
+                    <ul class="footer-links">
+                        <li><a href="shop.html">Meubles</a></li>
+                        <li><a href="shop.html">Luminaire</a></li>
+                        <li><a href="shop.html">Décoration</a></li>
+                        <li><a href="shop.html">Tapis</a></li>
+                        <li><a href="shop.html">Nouveautés</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Studio</h5>
+                    <ul class="footer-links">
+                        <li><a href="studio.html">À propos</a></li>
+                        <li><a href="studio.html">Services de Design</a></li>
+                        <li><a href="studio.html">Journal</a></li>
+                        <li><a href="studio.html">Contact</a></li>
+                        <li><a href="studio.html">Carrières</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <p style="color: var(--taupe); font-size: 0.9rem;">Inscrivez-vous pour recevoir des mises à jour, des offres exclusives et plus encore.</p>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Entrez votre adresse email">
+                        <button type="submit" class="newsletter-btn"><i class="bi bi-arrow-right fs-5"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 CS Design Interiors. Tous droits réservés.</div>
+                <div class="d-flex gap-4">
+                    <a href="#" class="text-decoration-none text-muted">Politique de Confidentialité</a>
+                    <a href="#" class="text-decoration-none text-muted">Conditions d'Utilisation</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollSmoother.min.js"></script>
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement | CS Design Interiors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        .checkout-section {
+            padding-top: 140px;
+            padding-bottom: 100px;
+            background-color: var(--ivory);
+        }
+        .checkout-container {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+        }
+        .checkout-form-side {
+            padding: 60px;
+        }
+        .checkout-summary-side {
+            background-color: var(--sand);
+            padding: 60px;
+            height: 100%;
+        }
+        .form-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--taupe);
+            margin-bottom: 8px;
+        }
+        .form-control {
+            border: 1px solid rgba(140, 124, 112, 0.2);
+            border-radius: 8px;
+            padding: 12px 15px;
+            background-color: var(--ivory);
+            font-family: var(--font-sans);
+        }
+        .form-control:focus {
+            box-shadow: 0 0 0 3px rgba(74, 59, 50, 0.1);
+            border-color: var(--walnut);
+            background-color: #fff;
+        }
+        .checkout-step-title {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--walnut);
+            display: flex;
+            align-items: center;
+        }
+        .checkout-step-title span {
+            width: 32px;
+            height: 32px;
+            background: var(--walnut);
+            color: #fff;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            margin-right: 15px;
+            font-family: var(--font-sans);
+        }
+        .order-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(140, 124, 112, 0.1);
+        }
+        .order-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+        .order-item-info h6 {
+            margin: 0;
+            font-size: 1rem;
+        }
+        .order-item-info small {
+            color: var(--taupe);
+        }
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .total-row.grand-total {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(140, 124, 112, 0.3);
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        @media (max-width: 991px) {
+            .checkout-form-side, .checkout-summary-side {
+                padding: 40px 20px;
+            }
+            .checkout-section {
+                padding-top: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top scrolled">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CS Design</a>
+            <a href="cart.html" class="text-dark text-decoration-none d-flex align-items-center">
+                <i class="bi bi-arrow-left me-2"></i> Retour au panier
+            </a>
+        </div>
+    </nav>
+
+    <main class="checkout-section">
+        <div class="container">
+            <div class="checkout-container">
+                <div class="row g-0">
+                    <!-- Left: Form -->
+                    <div class="col-lg-7">
+                        <div class="checkout-form-side">
+                            <form id="checkout-form">
+                                <!-- Shipping -->
+                                <div class="checkout-step">
+                                    <h3 class="checkout-step-title"><span>1</span> Informations de livraison</h3>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Prénom</label>
+                                            <input type="text" class="form-control" required placeholder="Jean">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Nom</label>
+                                            <input type="text" class="form-control" required placeholder="Dupont">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Adresse Email</label>
+                                            <input type="email" class="form-control" required placeholder="jean@exemple.com">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label">Adresse</label>
+                                            <input type="text" class="form-control" required placeholder="123 Rue du Luxe">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Ville</label>
+                                            <input type="text" class="form-control" required placeholder="Paris">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Code Postal</label>
+                                            <input type="text" class="form-control" required placeholder="75001">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Payment -->
+                                <div class="checkout-step mt-5">
+                                    <h3 class="checkout-step-title"><span>2</span> Détails du paiement</h3>
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label class="form-label">Numéro de carte</label>
+                                            <input type="text" class="form-control" required placeholder="0000 0000 0000 0000">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Date d'expiration</label>
+                                            <input type="text" class="form-control" required placeholder="MM/AA">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">CVV</label>
+                                            <input type="text" class="form-control" required placeholder="123">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-luxury-solid w-100 py-3 mt-5">Finaliser l'achat</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Right: Summary -->
+                    <div class="col-lg-5">
+                        <div class="checkout-summary-side">
+                            <h4 class="mb-4" style="font-family: var(--font-serif);">Récapitulatif de la commande</h4>
+                            <div id="checkout-items-list">
+                                <!-- Dynamic Items -->
+                            </div>
+
+                            <div class="mt-4">
+                                <div class="total-row">
+                                    <span>Sous-total</span>
+                                    <span id="checkout-subtotal">0 $</span>
+                                </div>
+                                <div class="total-row">
+                                    <span>Livraison</span>
+                                    <span>50,00 $</span>
+                                </div>
+                                <div class="total-row grand-total">
+                                    <span>Total</span>
+                                    <span id="checkout-total">0 $</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 p-3" style="border: 1px dashed var(--taupe); border-radius: 8px;">
+                                <p class="small mb-0" style="color: var(--taupe);"><i class="bi bi-shield-check me-2"></i> Votre paiement est sécurisé avec un cryptage standard de l'industrie.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 CS Design Interiors. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkoutList = document.getElementById('checkout-items-list');
+            const subtotalEl = document.getElementById('checkout-subtotal');
+            const totalEl = document.getElementById('checkout-total');
+            
+            let cart = JSON.parse(localStorage.getItem('cs-cart')) || [];
+            
+            if (cart.length === 0) {
+                window.location.href = 'shop.html';
+            }
+
+            checkoutList.innerHTML = cart.map(item => `
+                <div class="order-item">
+                    <img src="${item.img}" class="order-item-img">
+                    <div class="order-item-info">
+                        <h6>${item.title}</h6>
+                        <small>Qté : ${item.qty} &bull; ${item.price.toLocaleString()} $</small>
+                    </div>
+                    <div class="ms-auto font-weight-bold">${(item.price * item.qty).toLocaleString()} $</div>
+                </div>
+            `).join('');
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const shipping = 50;
+            subtotalEl.textContent = `${subtotal.toLocaleString()} $`;
+            totalEl.textContent = `${(subtotal + shipping).toLocaleString()} $`;
+
+            document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Merci pour votre achat ! Ceci est une boutique de démonstration.');
+                localStorage.removeItem('cs-cart');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>

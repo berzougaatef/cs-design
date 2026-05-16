@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compte | CS Design Interiors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        .account-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 60px;
+            background-image: url('Assets/✨ Transformation d’un salon en double hauteur - entre élégance et audace ! ✨🎨 Jeu de matières 🐮jpg (1)');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .account-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(248, 245, 242, 0.85);
+            backdrop-filter: blur(8px);
+        }
+        .account-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+        }
+        .auth-form {
+            padding: 50px;
+        }
+        .auth-title {
+            font-family: var(--font-serif);
+            margin-bottom: 30px;
+            color: var(--charcoal);
+        }
+        .form-control {
+            border: none;
+            border-bottom: 1px solid var(--taupe);
+            border-radius: 0;
+            padding: 15px 0;
+            background: transparent;
+            margin-bottom: 25px;
+            box-shadow: none !important;
+        }
+        .form-control:focus {
+            border-bottom-color: var(--walnut);
+            background: transparent;
+        }
+        .divider {
+            position: relative;
+            text-align: center;
+            margin: 30px 0;
+        }
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 0; width: 100%; height: 1px;
+            background: rgba(140, 124, 112, 0.2);
+        }
+        .divider span {
+            background: #fff;
+            padding: 0 15px;
+            color: var(--taupe);
+            position: relative;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cart Overlay & Mini Cart -->
+    <div class="cart-overlay"></div>
+    <div class="mini-cart">
+        <div class="cart-header">
+            <h4 class="cart-title">Votre Panier</h4>
+            <button class="close-cart"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="cart-items">
+            <!-- Dynamic Cart Items -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Sous-total</span>
+                <span>0 $</span>
+            </div>
+            <a href="checkout.html" class="btn btn-luxury-solid w-100 py-3 mb-2 d-block text-decoration-none text-center">Commander</a>
+            <a href="cart.html" class="btn btn-luxury w-100 py-3 d-block text-decoration-none text-center">Voir le panier</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top scrolled">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CS Design</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-2 text-dark"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="spaces.html">Espaces</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Boutique</a></li>
+                    <li class="nav-item"><a class="nav-link" href="studio.html">Studio</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+
+                    <a href="account.html" class="text-dark me-4 fs-5"><i class="bi bi-person"></i></a>
+                    <a href="favorites.html" id="fav-icon" class="text-dark me-4 fs-5 position-relative">
+                        <i class="bi bi-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger fav-count d-none" style="font-size: 0.55rem;">0</span>
+                    </a>
+                    <a href="cart.html" id="cart-icon" class="text-dark fs-5 position-relative">
+                        <i class="bi bi-bag"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark cart-count d-none" style="font-size: 0.55rem;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Account Section -->
+    <section class="account-section">
+        <div class="account-overlay"></div>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="account-card gsap-fade-up">
+                        <div class="row g-0">
+                            <!-- Sign In -->
+                             <div class="col-md-6 auth-form border-end">
+                                <h3 class="auth-title">Connexion</h3>
+                                <form>
+                                    <input type="email" class="form-control" placeholder="Adresse Email" required>
+                                    <input type="password" class="form-control" placeholder="Mot de passe" required>
+                                    <div class="d-flex justify-content-between align-items-center mb-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                                            <label class="form-check-label text-muted" for="rememberMe" style="font-size: 0.9rem;">Se souvenir de moi</label>
+                                        </div>
+                                        <a href="#" class="text-muted" style="font-size: 0.9rem; text-decoration: underline;">Mot de passe oublié ?</a>
+                                    </div>
+                                    <button type="submit" class="btn btn-luxury-solid w-100">Se connecter</button>
+                                </form>
+                            </div>
+                            <!-- Register -->
+                            <div class="col-md-6 auth-form bg-light">
+                                <h3 class="auth-title">Créer un compte</h3>
+                                <p class="text-muted mb-4" style="font-size: 0.9rem;">Rejoignez CS Design Interiors pour enregistrer vos favoris, suivre vos commandes et bénéficier d'un accès exclusif aux nouvelles collections.</p>
+                                <form>
+                                    <input type="text" class="form-control" placeholder="Prénom" required>
+                                    <input type="text" class="form-control" placeholder="Nom" required>
+                                    <input type="email" class="form-control" placeholder="Adresse Email" required>
+                                    <input type="password" class="form-control" placeholder="Mot de passe" required>
+                                    <button type="submit" class="btn btn-luxury w-100">S'inscrire</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a href="index.html" class="footer-brand">CS Design</a>
+                    <p style="color: var(--taupe); line-height: 1.6;">Sublimer les intérieurs avec un luxe cinématographique et une précision architecturale. Un design qui transcende le temps.</p>
+                </div>
+                <div class="col-lg-2 offset-lg-1 col-md-4">
+                    <h5 class="footer-title">Boutique</h5>
+                    <ul class="footer-links">
+                        <li><a href="shop.html">Meubles</a></li>
+                        <li><a href="shop.html">Luminaire</a></li>
+                        <li><a href="shop.html">Décoration</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Studio</h5>
+                    <ul class="footer-links">
+                        <li><a href="studio.html">À propos</a></li>
+                        <li><a href="studio.html">Services</a></li>
+                        <li><a href="studio.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Entrez votre adresse email">
+                        <button type="submit" class="newsletter-btn"><i class="bi bi-arrow-right fs-5"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 CS Design Interiors. Tous droits réservés.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.from('.gsap-fade-up', {
+                y: 50,
+                opacity: 0,
+                duration: 1.2,
+                ease: 'power3.out'
+            });
+        });
+    </script>
+</body>
+</html>
+

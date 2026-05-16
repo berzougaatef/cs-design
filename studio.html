@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio | CS Design Interiors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        .studio-hero {
+            padding: 200px 0 100px;
+            background-color: var(--sand);
+            position: relative;
+        }
+        .studio-image-block {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+        .studio-image-block img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .manifesto-section {
+            background-color: var(--charcoal);
+            color: var(--ivory);
+            padding: 120px 0;
+            text-align: center;
+        }
+        .manifesto-text {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            line-height: 1.4;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .team-member {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .team-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .team-name {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--charcoal);
+        }
+        .team-role {
+            color: var(--taupe);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cart Overlay & Mini Cart -->
+    <div class="cart-overlay"></div>
+    <div class="mini-cart">
+        <div class="cart-header">
+            <h4 class="cart-title">Votre Panier</h4>
+            <button class="close-cart"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="cart-items">
+            <!-- Dynamic Cart Items -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Sous-total</span>
+                <span>0 $</span>
+            </div>
+            <a href="checkout.html" class="btn btn-luxury-solid w-100 py-3 mb-2 d-block text-decoration-none text-center">Commander</a>
+            <a href="cart.html" class="btn btn-luxury w-100 py-3 d-block text-decoration-none text-center">Voir le panier</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CS Design</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-2 text-dark"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="spaces.html">Espaces</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Boutique</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="studio.html">Studio</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+
+                    <a href="account.html" class="text-dark me-4 fs-5"><i class="bi bi-person"></i></a>
+                    <a href="favorites.html" id="fav-icon" class="text-dark me-4 fs-5 position-relative">
+                        <i class="bi bi-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger fav-count d-none" style="font-size: 0.55rem;">0</span>
+                    </a>
+                    <a href="cart.html" id="cart-icon" class="text-dark fs-5 position-relative">
+                        <i class="bi bi-bag"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark cart-count d-none" style="font-size: 0.55rem;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="studio-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 pr-lg-5">
+                    <span class="section-subtitle">Le Studio</span>
+                    <h1 class="hero-title mb-4">Concevoir pour les sens.</h1>
+                    <p class="mb-4" style="color: var(--taupe); line-height: 1.8; font-size: 1.1rem;">Fondé sur la philosophie que le véritable luxe réside dans la retenue et la qualité, CS Design Interiors fusionne la rigueur architecturale avec le design sensoriel.</p>
+                    <p style="color: var(--taupe); line-height: 1.8;">Nous créons des environnements visuellement sereins, tactiles et conçus pour vieillir avec grâce aux côtés des personnes qui les habitent.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="studio-image-block gsap-parallax-img-container">
+                        <img src="Assets/✨ Transformation d’un salon en double hauteur - entre élégance et audace ! ✨🎨 Jeu de matières 🐮jpg (1)" alt="Studio Space" class="gsap-parallax-inner">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Manifesto -->
+    <section class="manifesto-section">
+        <div class="container">
+            <p class="manifesto-text">"Nous ne nous contentons pas de remplir des espaces avec de beaux objets. Nous créons une atmosphère. Chaque ligne, chaque texture et chaque ombre est une décision intentionnelle conçue pour évoquer le calme et inspirer la connexion."</p>
+            <div class="mt-5 text-white-50 text-uppercase" style="letter-spacing: 2px; font-size: 0.9rem;">— La Philosophie CS Design</div>
+        </div>
+    </section>
+
+    <!-- Process / Approach -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 order-lg-2">
+                    <span class="section-subtitle">Notre Approche</span>
+                    <h2 class="section-title mb-4">Un voyage tactile.</h2>
+                    <p class="mb-4" style="color: var(--taupe); line-height: 1.8;">Notre processus créatif commence par la matérialité. Nous sourçons les lins organiques les plus fins, des noyers aux grains profonds et des métaux forgés à la main. En nous concentrant sur la beauté intrinsèque de ces matériaux, nous garantissons que nos designs transcendent les tendances.</p>
+                    <a href="spaces.html" class="btn btn-luxury mt-2">Voir le Portfolio</a>
+                </div>
+                <div class="col-lg-6 order-lg-1">
+                    <div class="row g-4">
+                        <div class="col-6 mt-5">
+                            <img src="Assets/✨ Transformation d’un salon en double hauteur - entre élégance et audace ! ✨🎨 Jeu de matières 🐮jpg (2)" alt="Material Detail 1" class="img-fluid rounded-3 shadow-sm">
+                        </div>
+                        <div class="col-6">
+                            <img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (1).jpg" alt="Material Detail 2" class="img-fluid rounded-3 shadow-sm">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a href="index.html" class="footer-brand">CS Design</a>
+                    <p style="color: var(--taupe); line-height: 1.6;">Sublimer les intérieurs avec un luxe cinématographique et une précision architecturale. Un design qui transcende le temps.</p>
+                </div>
+                <div class="col-lg-2 offset-lg-1 col-md-4">
+                    <h5 class="footer-title">Boutique</h5>
+                    <ul class="footer-links">
+                        <li><a href="shop.html">Meubles</a></li>
+                        <li><a href="shop.html">Luminaire</a></li>
+                        <li><a href="shop.html">Décoration</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Studio</h5>
+                    <ul class="footer-links">
+                        <li><a href="studio.html">À propos</a></li>
+                        <li><a href="studio.html">Services</a></li>
+                        <li><a href="studio.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Entrez votre adresse email">
+                        <button type="submit" class="newsletter-btn"><i class="bi bi-arrow-right fs-5"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 CS Design Interiors. Tous droits réservés.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.to('.gsap-parallax-inner', {
+                yPercent: 20,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.studio-hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+
+            gsap.from('.manifesto-text', {
+                y: 50,
+                opacity: 0,
+                duration: 1.5,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.manifesto-section',
+                    start: 'top 75%'
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

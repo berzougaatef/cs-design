@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique | CS Design Interiors</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <style>
+        .shop-header {
+            padding: 160px 0 60px;
+            background-color: var(--ivory);
+            border-bottom: 1px solid rgba(140, 124, 112, 0.2);
+        }
+        .filter-sidebar {
+            position: sticky;
+            top: 100px;
+        }
+        .filter-group {
+            margin-bottom: 30px;
+        }
+        .filter-title {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--charcoal);
+        }
+        .filter-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .filter-list li {
+            margin-bottom: 10px;
+        }
+        .filter-list a {
+            color: var(--taupe);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        .filter-list a:hover, .filter-list a.active {
+            color: var(--walnut);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cart Overlay & Mini Cart -->
+    <div class="cart-overlay"></div>
+    <div class="mini-cart">
+        <div class="cart-header">
+            <h4 class="cart-title">Your Cart</h4>
+            <button class="close-cart"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="cart-items">
+            <!-- Dynamic Cart Items -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Sous-total</span>
+                <span>0 $</span>
+            </div>
+            <a href="checkout.html" class="btn btn-luxury-solid w-100 py-3 mb-2 d-block text-decoration-none text-center">Commander</a>
+            <a href="cart.html" class="btn btn-luxury w-100 py-3 d-block text-decoration-none text-center">Voir le panier</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">CS Design</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list fs-2 text-dark"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="collections.html">Collections</a></li>
+                    <li class="nav-item"><a class="nav-link" href="spaces.html">Espaces</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="shop.html">Boutique</a></li>
+                    <li class="nav-item"><a class="nav-link" href="studio.html">Studio</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+
+                    <a href="account.html" class="text-dark me-4 fs-5"><i class="bi bi-person"></i></a>
+                    <a href="favorites.html" id="fav-icon" class="text-dark me-4 fs-5 position-relative">
+                        <i class="bi bi-heart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger fav-count d-none" style="font-size: 0.55rem;">0</span>
+                    </a>
+                    <a href="cart.html" id="cart-icon" class="text-dark fs-5 position-relative">
+                        <i class="bi bi-bag"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark cart-count d-none" style="font-size: 0.55rem;">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="shop-header text-center">
+        <div class="container">
+            <h1 class="hero-title mb-3">La Boutique</h1>
+            <p class="text-muted mx-auto" style="max-width: 500px;">Sublimez votre espace avec notre sélection curatée de meubles de luxe et de décoration intemporelle.</p>
+        </div>
+    </header>
+
+    <!-- Shop Layout -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar -->
+                <div class="col-lg-3">
+                    <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filterSidebar" aria-labelledby="filterSidebarLabel">
+                        <div class="offcanvas-header d-lg-none">
+                            <h5 class="offcanvas-title" id="filterSidebarLabel">Filtres</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filterSidebar" aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <div class="filter-sidebar w-100">
+                                <div class="filter-group">
+                                    <h4 class="filter-title">Catégories</h4>
+                                    <ul class="filter-list">
+                                        <li><a href="shop.html" class="active">Tous les Produits</a></li>
+                                        <li><a href="shop.html">Assises</a></li>
+                                        <li><a href="shop.html">Tables</a></li>
+                                        <li><a href="shop.html">Luminaire</a></li>
+                                        <li><a href="shop.html">Décoration</a></li>
+                                    </ul>
+                                </div>
+                                <div class="filter-group">
+                                    <h4 class="filter-title">Collections</h4>
+                                    <ul class="filter-list">
+                                        <li><a href="collections.html">The Audacity of Height</a></li>
+                                        <li><a href="collections.html">Terra Elegance</a></li>
+                                        <li><a href="collections.html">Personal Sanctuary</a></li>
+                                    </ul>
+                                </div>
+                                <div class="filter-group">
+                                    <h4 class="filter-title">Trier par</h4>
+                                    <select class="form-select border-0 border-bottom shadow-none rounded-0 px-0" style="background: transparent;">
+                                        <option>En Vedette</option>
+                                        <option>Nouveautés</option>
+                                        <option>Prix : Croissant</option>
+                                        <option>Prix : Décroissant</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-4 d-lg-none">
+                        <button class="btn btn-outline-dark rounded-0 px-4" data-bs-toggle="offcanvas" data-bs-target="#filterSidebar">Filtres</button>
+                        <select class="form-select border-0 border-bottom shadow-none w-auto rounded-0">
+                            <option>Trier par : En Vedette</option>
+                        </select>
+                    </div>
+
+                    <div class="row g-4 shop-grid">
+                        <!-- Product -->
+                        <div class="col-6 col-md-4 shop-item">
+                            <div class="product-card">
+                                <div class="product-img-wrapper">
+                                    <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (2).jpg" alt="Product" class="product-img"></a>
+                                    <button class="wishlist-btn" data-id="p1" data-title="Sofa Verona" data-price="3400" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (2).jpg">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                    <button class="quick-add" data-id="p1" data-title="Sofa Verona" data-price="3400" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (2).jpg">Ajout Rapide</button>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Assises</div>
+                                    <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Sofa Verona</a></h3>
+                                    <div class="product-price">3 400 $</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product -->
+                        <div class="col-6 col-md-4 shop-item">
+                            <div class="product-card">
+                                <div class="product-img-wrapper">
+                                    <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (3).jpg" alt="Product" class="product-img"></a>
+                                    <button class="wishlist-btn" data-id="p2" data-title="Table Basse Lumina" data-price="1150" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (3).jpg">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                    <button class="quick-add" data-id="p2" data-title="Table Basse Lumina" data-price="1150" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (3).jpg">Ajout Rapide</button>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Tables</div>
+                                    <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Table Basse Lumina</a></h3>
+                                    <div class="product-price">1 150 $</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product -->
+                        <div class="col-6 col-md-4 shop-item">
+                            <div class="product-card">
+                                <div class="product-img-wrapper">
+                                    <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (4).jpg" alt="Product" class="product-img"></a>
+                                    <button class="wishlist-btn" data-id="p3" data-title="Vase Abstrait" data-price="240" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (4).jpg">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                    <button class="quick-add" data-id="p3" data-title="Vase Abstrait" data-price="240" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (4).jpg">Ajout Rapide</button>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Décoration</div>
+                                    <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Vase Abstrait</a></h3>
+                                    <div class="product-price">240 $</div>
+                                0px"></div>
+                            </div>
+                        </div>
+                        <!-- Product -->
+                        <div class="col-6 col-md-4 shop-item">
+                            <div class="product-card">
+                                <div class="product-img-wrapper">
+                                    <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (5).jpg" alt="Product" class="product-img"></a>
+                                    <button class="wishlist-btn" data-id="p4" data-title="Lampadaire Arc" data-price="890" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (5).jpg">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                    <button class="quick-add" data-id="p4" data-title="Lampadaire Arc" data-price="890" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (5).jpg">Ajout Rapide</button>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Luminaire</div>
+                                    <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Lampadaire Arc</a></h3>
+                                    <div class="product-price">890 $</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product -->
+                        <div class="col-6 col-md-4 shop-item">
+                            <div class="product-card">
+                                <div class="product-img-wrapper">
+                                    <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (6).jpg" alt="Product" class="product-img"></a>
+                                    <button class="wishlist-btn" data-id="p5" data-title="Fauteuil Elysian" data-price="1250" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (6).jpg">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                    <button class="quick-add" data-id="p5" data-title="Fauteuil Elysian" data-price="1250" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (6).jpg">Ajout Rapide</button>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Assises</div>
+                                    <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Fauteuil Elysian</a></h3>
+                                    <div class="product-price">1 250 $</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Product -->
+                        <div class="col-6 col-md-4 shop-item">
+                            <div class="product-card">
+                                <div class="product-img-wrapper">
+                                    <a href="product.html"><img src="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (7).jpg" alt="Product" class="product-img"></a>
+                                    <button class="wishlist-btn" data-id="p6" data-title="Table d'Appoint Aura" data-price="480" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (7).jpg">
+                                        <i class="bi bi-heart"></i>
+                                    </button>
+                                    <button class="quick-add" data-id="p6" data-title="Table d'Appoint Aura" data-price="480" data-img="Assets/Neutre mais jamais fade, ce salon allie sophistication et sérénité. Chaque détail a été pensé p (7).jpg">Ajout Rapide</button>
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-category">Tables</div>
+                                    <h3 class="product-name"><a href="product.html" class="text-dark text-decoration-none">Table d'Appoint Aura</a></h3>
+                                    <div class="product-price">480 $</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="mt-5 text-center">
+                        <a href="shop.html" class="btn btn-luxury">Charger plus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4">
+                    <a href="index.html" class="footer-brand">CS Design</a>
+                    <p style="color: var(--taupe); line-height: 1.6;">Sublimer les intérieurs avec un luxe cinématographique et une précision architecturale. Un design qui transcende le temps.</p>
+                </div>
+                <div class="col-lg-2 offset-lg-1 col-md-4">
+                    <h5 class="footer-title">Boutique</h5>
+                    <ul class="footer-links">
+                        <li><a href="shop.html">Meubles</a></li>
+                        <li><a href="shop.html">Luminaire</a></li>
+                        <li><a href="shop.html">Décoration</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="footer-title">Studio</h5>
+                    <ul class="footer-links">
+                        <li><a href="studio.html">À propos</a></li>
+                        <li><a href="studio.html">Services</a></li>
+                        <li><a href="studio.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="footer-title">Newsletter</h5>
+                    <form class="newsletter-form">
+                        <input type="email" class="newsletter-input" placeholder="Entrez votre adresse email">
+                        <button type="submit" class="newsletter-btn"><i class="bi bi-arrow-right fs-5"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 CS Design Interiors. Tous droits réservés.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
